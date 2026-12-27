@@ -52,6 +52,10 @@ claude plugin install panic-engineering@pretty-odd
 
 For videos, install `panic-video@pretty-odd`, restart Claude Code and call `/panic-video:in-this-town`. It checks for Node 22, ffmpeg and Chrome, and gets its own narrator voice on the first video.
 
+## 📱 The app
+
+Want these for people who do not use Claude Code? [**Skills Not Tragedies**](https://github.com/Marsh16/skills-not-tragedies-app) is the open source web app that goes with this pack. People sign in from a phone or computer and make explainer videos, "In this town" shorts, website changes, 3D prints, cards and split bills. Fork it, put in your own AI key and run it yourself.
+
 ## 🎬 From idea to TikTok
 
 ### Many videos in one go
@@ -84,7 +88,7 @@ Approve the story, listen to the video, then say yes to the caption. Claude uplo
 
 ## 🌐 Edit a website by chat
 
-`/panic-engineering:edit-website change the opening hours to 9 to 5` shows the page now, makes a preview, publishes after your yes and follows the deploy until it is live. Too hard? It becomes a ticket in Discord.
+`/panic-engineering:edit-website change the opening hours to 9 to 5` shows the page now, makes a preview, publishes after your yes and follows the deploy until it is live. Too hard? It becomes a ticket in Discord. Clients can do the same without Claude Code, with the Edit Website tool in [the app](https://github.com/Marsh16/skills-not-tragedies-app).
 
 For tickets, put a Discord webhook address in `~/.config/panic/ticket-webhook`.
 

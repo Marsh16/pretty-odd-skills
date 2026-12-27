@@ -7,6 +7,8 @@ description: "Change a live landing page by chat, for someone who is not technic
 
 The person may not know what a branch is. Say "preview", "publish" and "live". No file names or code words, unless they use them first. Answer in their language.
 
+For a client who has no Claude Code, the open source app at https://github.com/Marsh16/skills-not-tragedies-app has the same flow as its **Edit Website** tool.
+
 It needs `gh` signed in with access to the repo, and a CI that deploys the main branch and makes previews for other branches.
 
 `site` below means `node ${CLAUDE_SKILL_DIR}/scripts/site.mjs`, run inside the repo.
