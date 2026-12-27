@@ -1,0 +1,89 @@
+{
+ "title": "An octopus has three hearts",
+ "point": "Swimming makes its main heart pause, so it would rather walk.",
+ "style": "explain",
+ "color": "#7ad3e0",
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.0,
+  "tape": 1.3,
+  "huss": 1
+ },
+ "sources": [
+  "https://www.livescience.com/how-many-hearts-does-an-octopus-have",
+  "https://askdruniverse.wsu.edu/2018/10/05/dr-universe-happen-3-hearts-one-stopped/"
+ ],
+ "hero": {
+  "shirt": "#e63946",
+  "pants": "#1d3557",
+  "hair": "#2b1d14"
+ },
+ "beats": [
+  {
+   "say": "An octopus has three hearts.",
+   "do": "point",
+   "card": {
+    "big": "🐙",
+    "label": "three hearts"
+   },
+   "hold": 0.2
+  },
+  {
+   "say": "Two of them push blood through the gills.",
+   "do": "idle",
+   "card": {
+    "big": "🫀",
+    "n": 2,
+    "label": "for the gills"
+   },
+   "hold": 0.2
+  },
+  {
+   "say": "One big one feeds the rest of the body.",
+   "do": "idle",
+   "card": {
+    "big": "🫀",
+    "label": "for everything else"
+   },
+   "hold": 0.2
+  },
+  {
+   "say": "But when it swims, the big one can stop for a moment.",
+   "do": "shiver",
+   "card": {
+    "title": "heart: paused"
+   },
+   "hold": 0.5
+  },
+  {
+   "say": "Imagine that. You run for the bus, and your heart says: no.",
+   "do": "idle",
+   "card": {
+    "big": "🏃",
+    "label": "heart says no"
+   },
+   "hold": 0.3
+  },
+  {
+   "huss": 3,
+   "do": "run"
+  },
+  {
+   "say": "So most of the time, an octopus just walks.",
+   "do": "walk",
+   "card": {
+    "big": "🐙",
+    "label": "walking. on purpose."
+   },
+   "hold": 0.3
+  },
+  {
+   "say": "It has eight arms, three hearts, and no hurry.",
+   "do": "idle",
+   "card": {
+    "title": "8 arms\n3 hearts\n0 hurry"
+   },
+   "hold": 1.4
+  }
+ ]
+}

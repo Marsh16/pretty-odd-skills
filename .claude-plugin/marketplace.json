@@ -1,0 +1,41 @@
+{
+  "name": "pretty-odd",
+  "owner": {
+    "name": "Marsh16"
+  },
+  "metadata": {
+    "description": "Claude Code skills for software engineering and design"
+  },
+  "plugins": [
+    {
+      "name": "panic-engineering",
+      "source": "./plugins/panic-engineering",
+      "description": "General software engineering skills: planning, clean code, testing, debugging and review"
+    },
+    {
+      "name": "panic-design",
+      "source": "./plugins/panic-design",
+      "description": "General design skills: UI, UX, layout, color, type and visual design"
+    },
+    {
+      "name": "panic-blender-3d",
+      "source": "./plugins/panic-blender-3d",
+      "description": "3D design and Blender connector skills"
+    },
+    {
+      "name": "panic-roblox",
+      "source": "./plugins/panic-roblox",
+      "description": "Roblox building and scripting skills"
+    },
+    {
+      "name": "panic-video",
+      "source": "./plugins/panic-video",
+      "description": "Video making skills"
+    },
+    {
+      "name": "panic-ios-dev",
+      "source": "./plugins/panic-ios-dev",
+      "description": "iOS, Swift and SwiftUI development skills"
+    }
+  ]
+}

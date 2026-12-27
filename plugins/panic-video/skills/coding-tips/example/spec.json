@@ -1,0 +1,118 @@
+{
+ "title": "JavaScript cannot count",
+ "point": "sort() compares text unless you tell it how to compare numbers.",
+ "style": "explain",
+ "color": "#8fb8ff",
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.0,
+  "tape": 1.3,
+  "huss": 1
+ },
+ "hero": {
+  "shirt": "#e63946",
+  "pants": "#1d3557",
+  "hair": "#2b1d14"
+ },
+ "beats": [
+  {
+   "say": "JavaScript thinks ten is smaller than nine.",
+   "do": "point",
+   "card": {
+    "title": "10 < 9 ?"
+   },
+   "hold": 0.3
+  },
+  {
+   "say": "Look. I sort three numbers.",
+   "do": "idle",
+   "card": {
+    "code": [
+     "const n = [10, 9, 1]",
+     "",
+     "n.sort()"
+    ],
+    "type": true,
+    "tag": "JavaScript"
+   },
+   "hold": 0.8
+  },
+  {
+   "say": "One, ten, nine. That is not sorted. That is a crime.",
+   "do": "shiver",
+   "card": {
+    "code": [
+     "const n = [10, 9, 1]",
+     "",
+     "n.sort()"
+    ],
+    "mark": [
+     3
+    ],
+    "tag": "wrong",
+    "good": false,
+    "out": "[1, 10, 9]"
+   },
+   "hold": 0.6
+  },
+  {
+   "huss": 3,
+   "do": "shiver"
+  },
+  {
+   "say": "It turns the numbers into text. And in text, one comes before nine.",
+   "do": "idle",
+   "card": {
+    "code": [
+     "'10' < '9'"
+    ],
+    "tag": "why",
+    "out": "true"
+   },
+   "hold": 0.7
+  },
+  {
+   "say": "So tell it how to compare.",
+   "do": "point",
+   "card": {
+    "code": [
+     "const n = [10, 9, 1]",
+     "",
+     "n.sort((a, b) => a - b)"
+    ],
+    "mark": [
+     3
+    ],
+    "tag": "better",
+    "good": true
+   },
+   "hold": 0.6
+  },
+  {
+   "say": "a minus b. Small numbers first.",
+   "do": "idle",
+   "card": {
+    "code": [
+     "const n = [10, 9, 1]",
+     "",
+     "n.sort((a, b) => a - b)"
+    ],
+    "mark": [
+     3
+    ],
+    "tag": "better",
+    "good": true,
+    "out": "[1, 9, 10]"
+   },
+   "hold": 0.8
+  },
+  {
+   "say": "Now ten is bigger than nine again. You are welcome.",
+   "do": "point",
+   "card": {
+    "title": "10 > 9 again"
+   },
+   "hold": 1.4
+  }
+ ]
+}

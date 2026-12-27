@@ -1,0 +1,21 @@
+# Used by .github/workflows/safety.yml. Try it: gitleaks git --redact -v .
+[extend]
+useDefault = true
+
+[[rules]]
+id = "personal-email"
+description = "An email address. Use someone@example.com in examples."
+regex = '''(?i)\b[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|io|dev|id|co|me|app|ai)\b'''
+[[rules.allowlists]]
+regexTarget = "match"
+regexes = ['''(?i)@example\.(com|net|org)$''', '''(?i)^noreply@''', '''(?i)@users\.noreply\.github\.com$''']
+[[rules.allowlists]]
+paths = ['''(^|/)[^/]*(OFL|LICENSE)[^/]*\.txt$''', '''(^|/)package-lock\.json$''', '''\.min\.js$''']
+
+[[rules]]
+id = "home-folder"
+description = "A path with somebody's user name. Use ~ instead."
+regex = '''(?:/Users/|/home/|C:\\Users\\)[A-Za-z0-9._-]+[/\\]'''
+[[rules.allowlists]]
+regexTarget = "match"
+regexes = ['''/home/runner/''', '''/Users/(you|name)/''']

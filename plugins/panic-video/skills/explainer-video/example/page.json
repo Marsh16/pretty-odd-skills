@@ -1,0 +1,8 @@
+{
+  "title": "DNS town explainer",
+  "search": "A narrated, story-style explainer of how DNS turns a website name into an address. Blocky town characters act out the resolver, the root, the top-level domain and the authoritative server, plus caching and TTL. Plays like a short video with captions and an optional narrator voice, followed by chapters and a quiz.",
+  "h1": "In this town, nobody knows the address",
+  "intro": "A narrated story of <b>how DNS finds a website</b>: who gets asked, in what order, and why the second visit is faster. About 2 minutes at 1×.",
+  "note": "Study aid based on RFC 1034. The names, address and times in the story are made-up examples.",
+  "sources": [{"label": "RFC 1034: Domain names, concepts and facilities", "url": "https://www.rfc-editor.org/rfc/rfc1034"}]
+}
