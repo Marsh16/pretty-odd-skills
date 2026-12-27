@@ -92,6 +92,28 @@ For tickets, put a Discord webhook address in `~/.config/panic/ticket-webhook`.
 
 `/panic-engineering:feature-ticket` makes an issue on your GitHub project board for every new feature, and moves it from Todo to Done. Put your board in `~/.config/panic/board` as `<owner>/<project number>`.
 
+## 🍴 Make your own version
+
+1. **Copy it.** Press [**Fork**](https://github.com/Marsh16/pretty-odd-skills/fork) to get later updates from here too. For a fresh start with no link to this repo, make an empty repo and push a copy of the files.
+2. **Put your names in.** Clone your copy, then:
+
+   ```sh
+   scripts/make-it-yours.sh <your-github-username> <your-repo> <your-pack-name>
+   ```
+
+3. **Make it yours.** Delete the folders in `plugins/` that you do not want, with their entries in `.claude-plugin/marketplace.json`. Change this README and `assets/banner.svg`, and [write a new song](#-write-a-new-song).
+4. **Check and push:** `claude plugin validate .`, then commit and push.
+5. **Install it:**
+
+   ```sh
+   claude plugin marketplace add <your-github-username>/<your-repo>
+   claude plugin install panic-engineering@<your-pack-name>
+   ```
+
+In a fork, open the **Actions** tab once and turn workflows on, so the secret scan runs. To protect your `main`, import `.github/rulesets/main.json` under **Settings → Rules → Rulesets**.
+
+You may use, change and sell your version. Keep the copyright line in `LICENSE`; the script adds yours under it.
+
 ## 🎤 Write a new song
 
 ```sh
