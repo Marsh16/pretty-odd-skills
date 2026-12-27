@@ -22,10 +22,10 @@ It needs `gh` signed in with access to the repo, and a CI that deploys the main 
    - **Ask one short question** when only the person knows the answer, such as the new phone number. Never invent facts, prices or reviews.
    - **Make a ticket** (below) for payments, forms, bookings, logins, databases, outside services, new packages, scripts, embeds, domains or a full redesign, and when they ask for a human. Do not build a smaller version of it.
 4. **Make the change** on a branch from the newest main: `git fetch origin && git switch -c website-edit/<short-name> origin/<main>`. If the working tree has other changes, use a git worktree. Change only what was asked, everywhere the same fact appears. For a correction, stay on the same branch.
-5. **Check it:** commit, then `site check <main>`. If it reports a problem, do not work around it: fix your change, or make a ticket.
+5. **Check it:** commit, with a message such as `fix(site): correct the opening hours` because it becomes the title on main, then `site check <main>`. If it reports a problem, do not work around it: fix your change, or make a ticket.
 6. **Preview:** `git push -u origin HEAD`, then `site preview`. It waits for the host and prints the address. Open it, look at it yourself at phone and desktop width, then show it and say in one or two sentences what is different.
 7. **Ask:** "Not online yet. Shall I publish it?" Anything but a clear yes to this preview is not a yes. "Yes, but make it blue" is a new change: go back to step 4.
-8. **Publish:** `site publish <main> <live address>`. It merges exactly the previewed commit, waits for the deploy and opens the live page. Tell the person each stage as it prints. When it says `live`, give the address and ask them to look for themselves.
+8. **Publish:** `site publish <main> <live address>`. It squash merges exactly the previewed commit through a pull request, so main gets one commit, then waits for the deploy and opens the live page. Tell the person each stage as it prints. When it says `live`, give the address and ask them to look for themselves.
 
 If the build or the deploy fails, say that plainly, say if the live page changed, and make a ticket. Never say it is live unless `site publish` said so.
 

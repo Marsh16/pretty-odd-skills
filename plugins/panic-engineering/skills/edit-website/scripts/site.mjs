@@ -2,7 +2,7 @@
 // Usage, inside the website's repository:
 //   site.mjs check <main>                       is this branch's change safe to publish?
 //   site.mjs preview                            wait for the preview of the pushed commit, print its address
-//   site.mjs publish <main> <live address>      merge the pushed commit, wait for the deploy, open the page
+//   site.mjs publish <main> <live address>      squash merge the pushed commit, wait for the deploy, open the page
 //   site.mjs ticket <who> <website> <request> <why>
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -91,6 +91,20 @@ function pushed() {
   return { branch, sha };
 }
 
+/** Puts the previewed commit on main as one commit, through a pull request. Gives that commit. */
+async function squash(name, main, branch, sha) {
+  const at = `repos/${name}/pulls`, title = git('log', '-1', '--format=%s'), body = git('log', '-1', '--format=%b');
+  try {
+    const all = api(`${at}?state=all&base=${encodeURIComponent(main)}&head=${encodeURIComponent(`${name.split('/')[0]}:${branch}`)}`), done = all.find(p => p.merged_at && p.head.sha === sha);
+    if (done) return done.merge_commit_sha; // from an earlier try
+    let pull = all.find(p => p.state === 'open') ?? api(at, '-f', `title=${title}`, '-f', `head=${branch}`, '-f', `base=${main}`, '-f', `body=${body}`);
+    // GitHub needs a moment to find out if the change fits.
+    for (let i = 0; i < 15; i++) { pull = api(`${at}/${pull.number}`); if (pull.mergeable !== null) break; await sleep(2000); }
+    if (pull.mergeable === false) stop('The website changed in the meantime and this does not fit. Bring the branch up to date and preview again.');
+    return api(`${at}/${pull.number}/merge`, '-X', 'PUT', '-f', 'merge_method=squash', '-f', `sha=${sha}`, '-f', `commit_title=${pull.title} (#${pull.number})`, '-f', `commit_message=${body}`).sha;
+  } catch (e) { stop(`GitHub refused the merge: ${e.stderr || e.message}`); }
+}
+
 const [command, ...args] = process.argv.slice(2);
 if (command === 'check' && args.length === 1) {
   git('fetch', '-q', 'origin', args[0]);
@@ -108,12 +122,9 @@ if (command === 'check' && args.length === 1) {
   git('fetch', '-q', 'origin', main);
   const problems = check(main);
   if (problems.length) stop(`Do not publish this:\n- ${problems.join('\n- ')}`);
-  let merged;
-  try { merged = api(`repos/${name}/merges`, '-f', `base=${main}`, '-f', `head=${sha}`, '-f', `commit_message=${git('log', '-1', '--format=%s')}`); } catch (e) {
-    stop(/409/.test(String(e.stderr)) ? 'The website changed in the meantime and this does not fit. Bring the branch up to date and preview again.' : `GitHub refused the merge: ${e.stderr}`);
-  }
+  const merged = await squash(name, main, branch, sha);
   console.log('uploaded');
-  const d = await wait(name, merged?.sha ?? git('ls-remote', 'origin', `refs/heads/${main}`).split('\t')[0], true);
+  const d = await wait(name, merged, true);
   if (d.state === 'failed') stop('The change is merged, but the deploy failed. The live page may still show the old version.');
   for (let i = 0; !(await look(live)).ok; i++) { if (i === 3) stop(`The deploy is done, but ${live} does not open.`); await sleep(5000); }
   try { git('push', '-q', 'origin', '--delete', branch); } catch { /* the host may have removed it */ }
