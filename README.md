@@ -53,7 +53,7 @@ For videos, install `panic-video@pretty-odd`, restart Claude Code and call `/pan
 
 ## 📱 The app
 
-Want these for people who do not use Claude Code? [**Skills Not Tragedies**](https://github.com/Marsh16/skills-not-tragedies-app) is the open source web app that goes with this pack. People sign in from a phone or computer and make explainer videos, "In this town" shorts, website changes, 3D prints, cards and split bills. Fork it, put in your own AI key and run it yourself.
+Want these for people who do not use Claude Code? [**Skills Not Tragedies**](https://github.com/Marsh16/skills-not-tragedies-app) is the open source web app that goes with this pack. People sign in from a phone or computer and make explainer videos, "In this town" shorts, website changes, 3D prints, cards and split bills. Fork it, put in your own AI key and run it yourself. [See how the skills and the app fit together](https://marsh16.github.io/pretty-odd-skills/).
 
 ## 🎬 From idea to TikTok
 
