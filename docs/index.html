@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills Not Tragedies: the skills and the app</title>
+<meta name="description" content="Open source AI tools in two forms: skills for Claude Code, and a web app for everyone else.">
+<link rel="icon" href="img/cover-card.svg">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1b1c1e;--mute:#5f656c;--panel:#f2f3f5;--line:#dfe2e6;--acc:#1f5eff;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#101418;--ink:#f1f4f6;--mute:#a4afb8;--panel:#1b2127;--line:#2c353e;--acc:#7fa2ff;--on:#0b1220}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Onest,system-ui,sans-serif}
+main,footer{max-width:1040px;margin:auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,60px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:20px}
+img{height:auto}p{margin:0;max-width:62ch}a{color:var(--acc)}.mute{color:var(--mute)}
+section{padding:56px 0;display:grid;gap:24px}
+.hero{grid-template-columns:1fr 300px;gap:56px;align-items:center;padding-top:64px}
+.hero>div{display:grid;gap:22px}.hero p{font-size:19px;color:var(--mute)}
+.phone{width:100%;height:auto;display:block;border-radius:28px;border:1px solid var(--line)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--acc);color:var(--on);font-weight:600;text-decoration:none}
+.btn.quiet{background:var(--panel);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{background:var(--panel);border-radius:18px;padding:26px;display:grid;gap:14px;align-content:start;min-width:0}
+.box ul{margin:0;padding-left:20px}.box li{margin:4px 0}
+pre{margin:0;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}
+code{font:.9em ui-monospace,Menlo,Consolas,monospace}
+.pairs{display:grid;margin:0;padding:0;list-style:none}
+.pairs li{display:grid;grid-template-columns:112px 1fr 24px 1fr;gap:20px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.pairs img{width:112px;border-radius:10px;display:block}.pairs small{display:block;color:var(--mute);font-size:15px}
+.pairs svg{width:24px;color:var(--mute)}
+.only{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.only img{width:100%;border-radius:14px;display:block;margin-bottom:12px}
+footer{padding-block:32px 48px;color:var(--mute);font-size:15px}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (max-width:760px){section{padding:40px 0}.hero{grid-template-columns:1fr;gap:36px;padding-top:40px}.phone{max-width:270px;margin:auto}.two{grid-template-columns:1fr}
+.pairs li{grid-template-columns:84px 1fr;gap:4px 16px}.pairs img{width:84px;grid-row:1/3}.pairs svg{display:none}.only{gap:12px}.only h3{font-size:16px}.only p{font-size:15px}}
+@media (max-width:520px){.only{grid-template-columns:1fr}.only>div{display:grid;grid-template-columns:112px 1fr;gap:0 16px;align-items:center}.only img{margin:0;grid-row:1/3}.only h3{align-self:end}.only p{align-self:start}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<div>
+<h1>AI tools, as skills and as an app</h1>
+<p>Make study videos, short clips and website changes. Use the skills if you work in Claude Code, or the app if you want buttons on a phone. The app makes cards and splits bills too.</p>
+<div class="acts"><a class="btn" href="https://github.com/Marsh16/skills-not-tragedies-app">Get the app</a><a class="btn quiet" href="https://github.com/Marsh16/pretty-odd-skills">Get the skills</a></div>
+<p class="mute" style="font-size:16px">Both are free and open source. You can change them and make your own.</p>
+</div>
+<img class="phone" src="img/app-card.webp" width="780" height="1560" alt="The app on a phone, making a birthday card with a hairless cat on it">
+</section>
+
+<section>
+<h2>Which one is for you?</h2>
+<div class="two">
+<div class="box"><h3>The skills</h3><p class="mute">pretty-odd-skills</p>
+<ul><li>For you, on your own computer</li><li>You ask Claude Code in a chat</li><li>Results are saved in your folders</li><li>Needs Claude Code</li></ul></div>
+<div class="box"><h3>The app</h3><p class="mute">skills-not-tragedies-app</p>
+<ul><li>For friends, family or clients</li><li>They tap buttons in a browser</li><li>You invite them and pick their tools</li><li>Needs your own Cloudflare account and AI key</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>How they fit together</h2>
+<p>Three of the app’s tools started as skills. The skill does the job in Claude Code, and the app puts the same idea behind a simple page.</p>
+<ul class="pairs">
+<li><img src="img/cover-explainer.svg" alt="" width="320" height="200"><div><code>explainer-video</code><small>Turn a document into a 3D explainer</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="becomes"><path d="M4 12h15M13 6l6 6-6 6"/></svg><div><b>Explainer Video</b><small>Send notes, get a video with a quiz</small></div></li>
+<li><img src="img/cover-town.svg" alt="" width="320" height="200"><div><code>in-this-town</code> and <code>studio</code><small>Make short videos, then review them</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="becomes"><path d="M4 12h15M13 6l6 6-6 6"/></svg><div><b>In This Town</b><small>Write an idea, approve the video, save it</small></div></li>
+<li><img src="img/cover-website.svg" alt="" width="320" height="200"><div><code>edit-website</code><small>Change a live page from the command line</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="becomes"><path d="M4 12h15M13 6l6 6-6 6"/></svg><div><b>Edit Website</b><small>Clients ask in a chat and preview it first. Both use the same safety rules</small></div></li>
+</ul>
+</section>
+
+<section>
+<h2>Only in the app</h2>
+<div class="only">
+<div><img src="img/cover-card.svg" alt="" width="320" height="200"><h3>Cards & Invitations</h3><p class="mute">One sentence becomes a moving card.</p></div>
+<div><img src="img/cover-split.svg" alt="" width="320" height="200"><h3>BillBro</h3><p class="mute">Split a bill from a photo of the receipt.</p></div>
+<div><img src="img/cover-print.svg" alt="" width="320" height="200"><h3>3D Print</h3><p class="mute">Design a keychain or name tag to print.</p></div>
+</div>
+<p class="mute">The skills have extras too, such as stickers, photo editing, coding tip videos and print-ready 3D models. <a href="https://github.com/Marsh16/pretty-odd-skills#every-song">See every skill</a>.</p>
+</section>
+
+<section>
+<h2>Try them</h2>
+<div class="two">
+<div class="box"><h3>The skills</h3><p>In a terminal with Claude Code:</p>
+<pre>claude plugin marketplace add \
+  Marsh16/pretty-odd-skills
+claude plugin install \
+  panic-engineering@pretty-odd</pre></div>
+<div class="box"><h3>The app</h3><p>A demo with sample data. No AI key, no cost:</p>
+<pre>git clone https://github.com/Marsh16/skills-not-tragedies-app
+cd skills-not-tragedies-app
+npm install
+npm run demo</pre></div>
+</div>
+</section>
+
+<section>
+<h2>Make your own version</h2>
+<p>Fork either one, then run <code>scripts/make-it-yours.sh</code> with your names. The steps are in each README: <a href="https://github.com/Marsh16/pretty-odd-skills#-make-your-own-version">skills</a>, <a href="https://github.com/Marsh16/skills-not-tragedies-app#make-your-own-version">app</a>.</p>
+</section>
+</main>
+<footer>MIT License. Made by <a href="https://github.com/Marsh16">Marsh16</a>.</footer>
+</body>
+</html>

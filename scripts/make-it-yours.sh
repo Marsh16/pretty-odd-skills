@@ -20,7 +20,7 @@ export OLD_OWNER=${OLD% *} OLD_REPO=${OLD#* } OLD_PACK
 perl -pi -e '
   s{(?<![\w-])\Q$ENV{OLD_OWNER}/$ENV{OLD_REPO}\E(?![\w-])}{$ENV{NEW_OWNER}/$ENV{NEW_REPO}}g;
   s{(@|marketplace update |`)\Q$ENV{OLD_PACK}\E(?![\w/-])}{$1$ENV{NEW_PACK}}g;
-' README.md CLAUDE.md CONTRIBUTING.md SECURITY.md
+' README.md CLAUDE.md CONTRIBUTING.md SECURITY.md docs/index.html
 perl -pi -e 's{\@\Q$ENV{OLD_OWNER}\E(?![\w-])}{\@$ENV{NEW_OWNER}}g' .github/CODEOWNERS
 perl -pi -e 's{"name": "\Q$ENV{OLD_OWNER}\E"}{"name": "$ENV{NEW_OWNER}"}; s{^  "name": "\Q$ENV{OLD_PACK}\E"}{  "name": "$ENV{NEW_PACK}"}' .claude-plugin/marketplace.json
 perl -pi -e 's{^    "name": "\Q$ENV{OLD_OWNER}\E"}{    "name": "$ENV{NEW_OWNER}"}' plugins/*/.claude-plugin/plugin.json
