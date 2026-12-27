@@ -2,8 +2,7 @@
   <img src="assets/banner.svg" alt="I write skills, not tragedies" width="100%">
 </p>
 
-<p align="center"><b>Claude Code skills for software engineering and design.</b><br>
-Slow build, fast ship, always leveling up.</p>
+<p align="center"><b>Claude Code skills for software engineering and design.</b></p>
 
 ## 🎪 The setlist
 
